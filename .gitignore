@@ -1,0 +1,17 @@
+# Ignore everything in the workspace root by default (docx, xlsx, sql, slides, notes, etc.)
+/*
+
+# Track only the website files, GitHub Pages workflow, README, and .gitignore itself
+!.gitignore
+!README.md
+!.github/
+!.github/**
+!web/
+!web/**
+
+# Ignore OS/editor temporary files anywhere
+**/.DS_Store
+**/Thumbs.db
+**/~$*
+*.log
+*.tmp
