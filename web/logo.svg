@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#6a4530"/>
+      <stop offset="1" stop-color="#2a1e16"/>
+    </linearGradient>
+  </defs>
+  <rect width="40" height="40" rx="11" fill="url(#bg)"/>
+  <!-- steam -->
+  <path d="M16.2 7.6c-1.6 1.5 1.6 2.8 0 4.4M21.4 6.6c-1.6 1.5 1.6 2.8 0 4.4" stroke="#f1d3ad" stroke-width="1.7" stroke-linecap="round"/>
+  <!-- cup -->
+  <path d="M10.5 15.5h17v5.8a7.2 7.2 0 0 1-7.2 7.2h-2.6a7.2 7.2 0 0 1-7.2-7.2z" fill="#fffaf3"/>
+  <path d="M27.5 17.6h1.4a3.3 3.3 0 0 1 0 6.6h-2" stroke="#fffaf3" stroke-width="2.1" stroke-linecap="round"/>
+  <!-- latte heart -->
+  <path d="M19 23.6c-2.3-1.5-3.4-2.6-3.4-3.8 0-.9.7-1.6 1.6-1.6.8 0 1.4.4 1.8 1 .4-.6 1-1 1.8-1 .9 0 1.6.7 1.6 1.6 0 1.2-1.1 2.3-3.4 3.8z" fill="#b5683c"/>
+  <!-- saucer -->
+  <path d="M8.5 31.6h23" stroke="#f1d3ad" stroke-width="2.1" stroke-linecap="round"/>
+</svg>

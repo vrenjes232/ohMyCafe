@@ -3,89 +3,135 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ohMyCafe — Store Management</title>
-  <meta name="description" content="ohMyCafe store operations: orders, menu items, customers, cashiers, and sales analytics.">
+  <title>ohMyCafe · Bakery &amp; Café Management</title>
+  <meta name="description" content="ohMyCafe store operations and business analysis: orders, menu, customers, cashiers, and insights from 9,465 orders.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="logo.svg">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <div class="app">
     <aside class="sidebar" aria-label="Main navigation">
       <div class="brand">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M17 8h1a4 4 0 1 1 0 8h-1"/>
-            <path d="M3 8h14v7a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/>
-            <line x1="6" y1="2" x2="6" y2="4"/>
-            <line x1="10" y1="2" x2="10" y2="4"/>
-            <line x1="14" y1="2" x2="14" y2="4"/>
-          </svg>
-        </span>
+        <img class="brand-mark" src="logo.svg" alt="" width="40" height="40">
         <div class="brand-text">
-          <span class="brand-name">ohMyCafe</span>
+          <span class="brand-name">ohMy<span>Cafe</span></span>
           <span class="brand-sub">Bakery &amp; Café</span>
         </div>
       </div>
 
+      <p class="nav-label">Workspace</p>
       <nav class="nav" id="nav">
-        <button class="nav-item active" data-page="dashboard" type="button">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.2"/><rect x="14" y="3" width="7" height="7" rx="1.2"/><rect x="14" y="14" width="7" height="7" rx="1.2"/><rect x="3" y="14" width="7" height="7" rx="1.2"/></svg>
-          <span>Overview</span>
-        </button>
-        <button class="nav-item" data-page="transactions" type="button">
+        <a class="nav-item" href="#dashboard" data-page="dashboard">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+          <span>Dashboard</span>
+        </a>
+        <a class="nav-item" href="#orders" data-page="transactions">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>
           <span>Orders</span>
-        </button>
-        <button class="nav-item" data-page="items" type="button">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16a8 8 0 0 1-16 0z"/><path d="M7 21h10"/><path d="M9 7V4M15 7V4"/></svg>
+        </a>
+        <a class="nav-item" href="#menu" data-page="items">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v7a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><path d="M7 2v3M11 2v3"/></svg>
           <span>Menu</span>
-        </button>
-        <button class="nav-item" data-page="customers" type="button">
+        </a>
+        <a class="nav-item" href="#customers" data-page="customers">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 5a3.2 3.2 0 0 1 0 6.4"/><path d="M18.5 20a6 6 0 0 0-2.8-5"/></svg>
           <span>Customers</span>
-        </button>
-        <button class="nav-item" data-page="cashiers" type="button">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="7" rx="1.2"/><path d="M3 14h18v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M8 17h2M14 17h2"/></svg>
+        </a>
+        <a class="nav-item" href="#cashiers" data-page="cashiers">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="7" rx="1.5"/><path d="M3 14h18v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M8 17h2M14 17h2"/></svg>
           <span>Cashiers</span>
-        </button>
-        <button class="nav-item" data-page="analytics" type="button">
+        </a>
+      </nav>
+
+      <p class="nav-label">Insights</p>
+      <nav class="nav">
+        <a class="nav-item" href="#analysis" data-page="analysis">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11M10 20V5M16 20v-8M21 20H3"/></svg>
-          <span>Analytics</span>
-        </button>
+          <span>Business Analysis</span>
+        </a>
       </nav>
 
       <div class="sidebar-foot">
-        <button class="btn btn-secondary btn-block" id="btn-reset-side" type="button">Reset sample data</button>
+        <span class="avatar" aria-hidden="true">DB</span>
+        <div>
+          <span class="foot-name">Group Project</span>
+          <span class="foot-sub">COMP6799001 Database Technology</span>
+        </div>
       </div>
     </aside>
 
     <main class="main">
       <header class="topbar">
-        <div class="topbar-title">
-          <h1 id="page-title">Overview</h1>
-          <p class="topbar-sub" id="page-subtitle">Daily sales, recent tickets, and menu performance</p>
+        <div>
+          <p class="eyebrow">Cafe operations</p>
+          <h1 id="page-title">Dashboard</h1>
         </div>
         <div class="topbar-actions">
-          <button class="btn btn-secondary mobile-only" id="btn-reset-top" type="button">Reset data</button>
-          <button class="btn btn-primary" id="btn-new-order" type="button">New order</button>
+          <span class="badge-data">Sample data</span>
+          <a class="btn btn-secondary" id="btn-analysis" href="#analysis">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11M10 20V5M16 20v-8M21 20H3"/></svg>
+            <span>Business Analysis</span>
+          </a>
+          <button class="btn btn-secondary" data-reset type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+            <span>Reset data</span>
+          </button>
         </div>
       </header>
 
+      <div class="info-banner" id="info-banner"></div>
       <div id="notice" class="notice hidden" role="status" aria-live="polite"></div>
 
-      <!-- Overview -->
+      <!-- Dashboard -->
       <section id="page-dashboard" class="page">
+        <div class="hero">
+          <div>
+            <p class="hero-eyebrow">Cafe at a glance</p>
+            <h2>Fresh bread, hot coffee, every order tracked.</h2>
+            <p>Record orders, manage the menu, and follow how customers and cashiers perform.</p>
+          </div>
+          <a class="hero-btn" href="#analysis" aria-label="Open business analysis">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </a>
+        </div>
+
         <div class="kpi-grid" id="dash-kpis"></div>
+
+        <div class="grid-chart">
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <h3>Orders by shift</h3>
+                <p>Number of orders and revenue in each part of the day</p>
+              </div>
+              <div class="seg" role="tablist" aria-label="Measure">
+                <button class="seg-btn active" data-measure="orders" role="tab" aria-selected="true" type="button">Orders</button>
+                <button class="seg-btn" data-measure="revenue" role="tab" aria-selected="false" type="button">Revenue</button>
+              </div>
+            </div>
+            <div id="dash-shifts"></div>
+          </section>
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <h3>Payment methods</h3>
+                <p>Share of orders by how customers pay</p>
+              </div>
+            </div>
+            <div id="dash-payments"></div>
+          </section>
+        </div>
 
         <section class="card">
           <div class="card-head">
             <div>
-              <h2>Recent orders</h2>
+              <h3>Recent orders</h3>
               <p>Latest 6 orders recorded at the counter</p>
             </div>
-            <button class="link-btn" data-goto="transactions" type="button">All orders →</button>
+            <a class="link-more" href="#orders">View all →</a>
           </div>
           <div class="table-wrap"><table class="table" id="dash-recent"></table></div>
         </section>
@@ -94,23 +140,21 @@
           <section class="card">
             <div class="card-head">
               <div>
-                <h2>Top menu items</h2>
-                <p>Share of units sold</p>
+                <h3>Top menu items</h3>
+                <p>Units sold in the sample orders</p>
               </div>
-              <button class="link-btn" data-goto="items" type="button">View menu →</button>
+              <a class="link-more" href="#menu">View menu →</a>
             </div>
             <div id="dash-top-items" class="bars"></div>
           </section>
-
           <section class="card">
             <div class="card-head">
               <div>
-                <h2>Sales by category</h2>
-                <p>Revenue and unit breakdown</p>
+                <h3>Sales by category</h3>
+                <p>Revenue and units in the sample orders</p>
               </div>
-              <button class="link-btn" data-goto="analytics" type="button">Analytics →</button>
             </div>
-            <div class="cat-grid" id="dash-categories"></div>
+            <div class="mini-grid" id="dash-categories"></div>
           </section>
         </div>
       </section>
@@ -118,71 +162,103 @@
       <!-- Orders -->
       <section id="page-transactions" class="page hidden">
         <div class="toolbar">
-          <input class="input grow" id="tx-search" type="search" placeholder="Search order #, customer, cashier, or item…" aria-label="Search orders">
+          <input class="input grow" id="tx-search" type="search" placeholder="Search order #, customer, cashier or item" aria-label="Search orders">
           <select class="input" id="tx-payment-filter" aria-label="Filter by payment method"><option value="">All payments</option></select>
           <select class="input" id="tx-cashier-filter" aria-label="Filter by cashier"><option value="">All cashiers</option></select>
           <select class="input" id="tx-shift-filter" aria-label="Filter by shift">
             <option value="">All shifts</option>
             <option>Morning</option><option>Afternoon</option><option>Evening</option><option>Night</option>
           </select>
+          <button class="btn btn-primary" data-new="transaction" type="button">＋ New order</button>
         </div>
-        <div class="summary-strip" id="tx-summary"></div>
-        <section class="card flush"><div class="table-wrap"><table class="table" id="tx-table"></table></div></section>
+        <section class="card flush">
+          <div class="card-head padded">
+            <div>
+              <h3>All orders</h3>
+              <p id="tx-summary"></p>
+            </div>
+          </div>
+          <div class="table-wrap"><table class="table" id="tx-table"></table></div>
+        </section>
       </section>
 
       <!-- Menu -->
       <section id="page-items" class="page hidden">
         <div class="toolbar">
-          <button class="btn btn-primary" data-new="item" type="button">Add item</button>
-          <input class="input grow" id="item-search" type="search" placeholder="Search ID, name, or category…" aria-label="Search menu">
+          <input class="input grow" id="item-search" type="search" placeholder="Search ID, name or category" aria-label="Search menu">
           <select class="input" id="item-category-filter" aria-label="Filter by category"><option value="">All categories</option></select>
+          <button class="btn btn-primary" data-new="item" type="button">＋ Add item</button>
         </div>
-        <section class="card flush"><div class="table-wrap"><table class="table" id="item-table"></table></div></section>
+        <section class="card flush">
+          <div class="card-head padded"><div><h3>Menu items</h3><p>Items already sold cannot be deleted</p></div></div>
+          <div class="table-wrap"><table class="table" id="item-table"></table></div>
+        </section>
       </section>
 
       <!-- Customers -->
       <section id="page-customers" class="page hidden">
         <div class="toolbar">
-          <button class="btn btn-primary" data-new="customer" type="button">Add customer</button>
-          <input class="input grow" id="customer-search" type="search" placeholder="Search ID, name, or phone…" aria-label="Search customers">
+          <input class="input grow" id="customer-search" type="search" placeholder="Search ID, name or phone" aria-label="Search customers">
           <select class="input" id="customer-tier-filter" aria-label="Filter by tier">
             <option value="">All tiers</option><option>Gold</option><option>Silver</option><option>Regular</option>
           </select>
+          <button class="btn btn-primary" data-new="customer" type="button">＋ Add customer</button>
         </div>
-        <section class="card flush"><div class="table-wrap"><table class="table" id="customer-table"></table></div></section>
+        <section class="card flush">
+          <div class="card-head padded"><div><h3>Customers</h3><p>Customers with orders cannot be deleted</p></div></div>
+          <div class="table-wrap"><table class="table" id="customer-table"></table></div>
+        </section>
       </section>
 
       <!-- Cashiers -->
       <section id="page-cashiers" class="page hidden">
         <div class="toolbar">
-          <button class="btn btn-primary" data-new="cashier" type="button">Add cashier</button>
-          <input class="input grow" id="cashier-search" type="search" placeholder="Search ID or name…" aria-label="Search cashiers">
+          <input class="input grow" id="cashier-search" type="search" placeholder="Search ID or name" aria-label="Search cashiers">
+          <button class="btn btn-primary" data-new="cashier" type="button">＋ Add cashier</button>
         </div>
-        <section class="card flush"><div class="table-wrap"><table class="table" id="cashier-table"></table></div></section>
+        <section class="card flush">
+          <div class="card-head padded"><div><h3>Cashiers</h3><p>Cashiers with orders cannot be deleted</p></div></div>
+          <div class="table-wrap"><table class="table" id="cashier-table"></table></div>
+        </section>
       </section>
 
-      <!-- Analytics -->
-      <section id="page-analytics" class="page hidden">
-        <div class="scope-bar">
-          <div class="segmented" role="tablist" aria-label="Dataset">
-            <button class="seg active" data-scope="live" role="tab" aria-selected="true" type="button">Active orders</button>
-            <button class="seg" data-scope="archive" role="tab" aria-selected="false" type="button">Season archive (9,465)</button>
+      <!-- Business Analysis -->
+      <section id="page-analysis" class="page hidden">
+        <div class="section-title">
+          <h2>Business Problem Analysis</h2>
+          <p>Dataset insights, baseline metrics, and how each finding maps to a feature of this web app.</p>
+        </div>
+
+        <div class="panel">
+          <div class="hero hero-lg">
+            <div>
+              <span class="chip" id="ba-chip"></span>
+              <h2>ohMyCafe Business Analysis</h2>
+              <p class="flow">Evidence → business problem → requirements → database → web application</p>
+            </div>
           </div>
-          <p class="scope-note" id="scope-note"></p>
+
+          <div class="note" id="ba-note"></div>
+
+          <div class="kpi-grid kpi-3" id="ba-kpis"></div>
+
+          <div id="ba-findings"></div>
+
+          <section class="card">
+            <div class="card-head"><div><h3>From findings to web requirements</h3><p>How the analysis shaped the database and the pages of this app</p></div></div>
+            <div class="table-wrap"><table class="table table-plain" id="ba-reqs"></table></div>
+          </section>
         </div>
-        <div class="kpi-grid" id="an-kpis"></div>
-        <div class="grid-2">
-          <section class="card"><div class="card-head"><div><h2>Best-selling items</h2><p>Share of total units sold</p></div></div><div id="an-items" class="bars"></div></section>
-          <section class="card"><div class="card-head"><div><h2>Revenue by category</h2><p>Share of gross revenue</p></div></div><div id="an-categories" class="bars"></div></section>
-          <section class="card"><div class="card-head"><div><h2>Orders by shift &amp; day</h2><p>Share of total orders</p></div></div><div id="an-shifts" class="bars"></div></section>
-          <section class="card"><div class="card-head"><div><h2>Payment &amp; membership</h2><p>Share of total orders</p></div></div><div id="an-payments" class="bars"></div></section>
-        </div>
-        <section class="card"><div class="card-head"><div><h2>Cashier sales share</h2><p>Share of total store revenue</p></div></div><div id="an-cashiers" class="bars"></div></section>
       </section>
 
-      <footer class="foot">ohMyCafe · Bakery &amp; Café Management</footer>
+      <footer class="foot">
+        <span id="foot-note"></span>
+        <span>ohMyCafe · Bakery &amp; Café Management · COMP6799001 Database Technology</span>
+      </footer>
     </main>
   </div>
+
+  <div id="tip" class="tip hidden" role="tooltip"></div>
 
   <dialog id="modal" class="modal">
     <form method="dialog" id="modal-form" novalidate>
@@ -196,7 +272,7 @@
       <div id="modal-error" class="form-error hidden" role="alert"></div>
       <div class="modal-foot">
         <button class="btn btn-secondary" type="button" id="modal-cancel">Cancel</button>
-        <button class="btn btn-primary" type="submit" id="modal-save">Save</button>
+        <button class="btn btn-primary" type="submit" id="modal-save">Save record</button>
       </div>
     </form>
   </dialog>
@@ -206,6 +282,7 @@
   </dialog>
 
   <script src="data.js"></script>
+  <script src="archive.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

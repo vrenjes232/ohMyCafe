@@ -16,14 +16,22 @@ A lightweight F&B management web app built for the BINUS **COMP6799001 – Datab
 
 Derived values (line subtotal, order total, shift, weekday/weekend, spend per customer, etc.) are computed from these tables and are never stored.
 
-## Features
+## What's in the app
 
-- Dashboard with revenue, orders, average order value and top menu items
-- Orders ledger with search, filters, multi-item order builder and receipt view
-- Menu catalogue, customers and cashiers management (create / edit / delete)
-- Primary-key uniqueness checks and foreign-key delete protection (restrict / cascade)
-- Sales & Insights: live store data and full-season archive (9,465 orders)
-- Data stored in the browser (`localStorage`), seeded from `web/data.js`, with a **Reset Demo Data** button
+**Dashboard, Orders, Menu, Customers, Cashiers**: store pages that run on the 30-order 3NF sample.
+- Create / edit / delete with ID format checks, primary-key uniqueness, and foreign-key delete protection (restrict for items, customers and cashiers; cascade from an order to its lines)
+- Multi-item order builder and receipt view
+- Data lives in the browser (`localStorage`), seeded from `web/data.js`, with a **Reset data** button
+
+**Business Analysis**: insights from all 9,465 orders (30 Oct 2016 to 9 Apr 2017). It has baseline metrics, monthly revenue per trading day, seven findings (each with a chart, hover details, a "Show data" table and a recommendation), and a table mapping each finding to a requirement and a web feature. Every number is computed from `web/archive.js`.
+
+## Repository layout
+
+| Path | Contents |
+|---|---|
+| `web/` | The static site (GitHub Pages) |
+| `web/data.js` | 3NF sample used by the simulation |
+| `web/archive.js` | Season aggregates used by the report, generated from the spreadsheet's UNF sheet |
 
 ## Run locally
 
