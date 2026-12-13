@@ -48,7 +48,7 @@ a { color: inherit; }
 
 /* ---------- Shell ---------- */
 .app { display: grid; grid-template-columns: 236px minmax(0, 1fr); min-height: 100vh; }
-.main { padding: 26px 34px 28px; min-width: 0; max-width: 1340px; width: 100%; }
+.main { padding: 26px 34px 28px; min-width: 0; max-width: 1680px; width: 100%; margin: 0 auto; }
 
 .sidebar {
   background: var(--surface);
